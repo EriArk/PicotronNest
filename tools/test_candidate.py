@@ -39,6 +39,8 @@ class CandidateContract(unittest.TestCase):
                 self.assertIn(part,command)
         filters=[daijisho['platform']['acceptedFilenameRegex'],player['acceptedFilenameRegex'],
                  next(line[7:] for line in pegasus.splitlines() if line.startswith('regex: '))]
+        for pattern in filters[:2]:
+            self.assertTrue(pattern.startswith('^') and pattern.endswith('$'))
         for pattern in filters:
             for name in ('Game.P64','Луна (2).p64.PnG'):
                 self.assertIsNotNone(re.search(pattern,name))

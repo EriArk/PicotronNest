@@ -14,6 +14,7 @@ final class GameLibrary implements AutoCloseable {
     private File frontendFile;
     private volatile String frontendRequest;
     static final String NATIVE_DIR="/appdata/picotronnest_launcher";
+    final String nativeDir;
     static final class Entry {
         final String title,path,source; final File cover;
         Entry(String title,String path,String source,File cover) { this.title=title; this.path=path; this.source=source; this.cover=cover; }
@@ -29,12 +30,14 @@ final class GameLibrary implements AutoCloseable {
     }
     GameLibrary(File home,File session) throws IOException {
         this.home=home;
-        if (ProjectFiles.safe(home,"drive"+NATIVE_DIR).exists())
-            throw new IOException("Launcher mount point is already occupied");
+        nativeDir=mountPoint(home);
         bridge=new File(session,"game-library"); Files.createDirectory(bridge.toPath());
         // PRoot overlays these session files. The user's startup and home are never edited.
         File original=ProjectFiles.safe(home,"drive/appdata/system/startup.lua");
-        byte[] source=original.exists() ? read(original,65536) : new byte[0];
+        // A previous guest bind may leave a zero-byte, mode-000 placeholder.
+        // It contains no startup script. Preserve its permissions and contents.
+        boolean empty=Files.isRegularFile(original.toPath(),LinkOption.NOFOLLOW_LINKS) && Files.size(original.toPath())==0;
+        byte[] source=original.exists() && !empty ? read(original,65536) : new byte[0];
         String user=new String(source,StandardCharsets.UTF_8);
         if (user.startsWith("\ufeff")) user=user.substring(1);
         String header="";
@@ -45,13 +48,24 @@ final class GameLibrary implements AutoCloseable {
         }
         startup=new File(session,"library-startup.lua");
         write(startup,header+"-- PicotronNest session launcher (original startup follows unchanged).\n"
-                +"pcall(function() create_process(\""+NATIVE_DIR+"/service.lua\") end)\n"+user);
-        write(new File(bridge,"service.lua"),script(token));
+                +"pcall(function() create_process(\""+nativeDir+"/service.lua\") end)\n"+user);
+        write(new File(bridge,"service.lua"),script(token,nativeDir));
         current=this;
     }
-    static String script(String token) {
+    private static String mountPoint(File home) throws IOException {
+        for (int i=0;i<32;i++) {
+            String name=i==0 ? NATIVE_DIR : NATIVE_DIR+"_"+i;
+            File candidate=ProjectFiles.safe(home,"drive"+name);
+            if (!Files.exists(candidate.toPath(),LinkOption.NOFOLLOW_LINKS)) return name;
+            // PRoot can leave an empty directory at an earlier bind destination.
+            String[] entries=candidate.list();
+            if (entries!=null && entries.length==0) return name;
+        }
+        throw new IOException("No free Picotron launcher mount point.");
+    }
+    static String script(String token,String nativeDir) {
         return "-- Original PicotronNest helper; no runtime code is modified.\n"
-            +"local root=\""+NATIVE_DIR+"/\"\nlocal seen=\"\"\nlocal tick=0\n"
+            +"local root=\""+nativeDir+"/\"\nlocal seen=\"\"\nlocal tick=0\n"
             +"store(root..\"ready.txt\",\""+token+"\")\n"
             +"function _update()\n"
             +" tick=(tick+1)%6 if tick~=0 then return end\n"
@@ -64,8 +78,8 @@ final class GameLibrary implements AutoCloseable {
             +"end\n";
     }
     void bindings(List<String> command,int index) {
-        if (frontendFile!=null) command.addAll(index,Arrays.asList("-b",frontendFile.getPath()+":/home/drive"+NATIVE_DIR+"/"+frontendFile.getName()));
-        command.addAll(index,Arrays.asList("-b",bridge.getPath()+":/home/drive"+NATIVE_DIR,
+        if (frontendFile!=null) command.addAll(index,Arrays.asList("-b",frontendFile.getPath()+":/home/drive"+nativeDir+"/"+frontendFile.getName()));
+        command.addAll(index,Arrays.asList("-b",bridge.getPath()+":/home/drive"+nativeDir,
                 "-b",startup.getPath()+":/home/drive/appdata/system/startup.lua"));
     }
     List<Entry> entries() throws IOException {
@@ -126,7 +140,7 @@ final class GameLibrary implements AutoCloseable {
         ProjectFiles.validateCartridge(file,file.getName());
         Files.createFile(new File(bridge,file.getName()).toPath()); // PRoot bind target only
         frontendFile=file;
-        frontendRequest=enqueue(NATIVE_DIR+"/"+file.getName());
+        frontendRequest=enqueue(nativeDir+"/"+file.getName());
         return frontendRequest;
     }
     private String enqueue(String path) throws IOException {

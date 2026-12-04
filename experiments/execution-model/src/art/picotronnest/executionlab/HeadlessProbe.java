@@ -120,7 +120,10 @@ final class HeadlessProbe {
             if (keyboardControls) env.put("PICONEST_INPUT_SOCKET",socketName+".keys");
             GameLibrary preparedLibrary=null;
             if (storage!=null) try { preparedLibrary=new GameLibrary(storage.selection.home,session); }
-                catch (IOException error) { report.put("game_library","startup unavailable; original startup retained"); }
+                catch (IOException error) {
+                    if (runner.frontend!=null) throw error;
+                    report.put("game_library","startup unavailable; original startup retained");
+                }
             try (GameLibrary library=preparedLibrary;
                  FrameReceiver receiver = new FrameReceiver(socketName,keyboardControls,storage!=null);
                  NetworkSupport network = new NetworkSupport(socketName+".dns",receiver::livePeerPid);

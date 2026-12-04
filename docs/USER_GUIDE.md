@@ -2,7 +2,7 @@
 
 ## Play from a frontend
 
-In builds after beta 4, add your games folder to a supported frontend and select a Picotron cartridge. First use takes you through runtime setup. Save in the game, then use Android Back → **Quit Picotron** to return. [Frontend setup and downloadable configurations](frontends/README.md).
+In builds after beta 4, add your games folder to Pegasus or Daijishō and select a .p64 or .p64.png cartridge. On Retroid Pocket Classic, Beacon also supports direct launch of .p64 files. First use takes you through runtime setup. Save in the game, then use Android Back → **Quit Picotron** to return. [Frontend setup and downloadable configurations](frontends/README.md).
 
 ## Beta 4: in-session controls
 

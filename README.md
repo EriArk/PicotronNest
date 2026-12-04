@@ -19,7 +19,7 @@ your projects wherever you are.
 
 </div>
 
-**Android frontends (development build after beta 4).** Open a Picotron cartridge directly from a frontend. [Configuration files and setup](docs/frontends/README.md).
+**Android frontends (development build after beta 4).** Pegasus and Daijishō launch both Picotron cartridge formats directly on Retroid Pocket Classic. Beacon also launched a standalone .p64. [Configuration files and setup](docs/frontends/README.md).
 
 ## Create and play, in Picotron
 

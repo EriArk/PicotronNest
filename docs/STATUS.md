@@ -1,6 +1,6 @@
 # Project status
 
-**2026-12-04 — Android frontend launch ([issue #8](https://github.com/EriArk/PicotronNest/issues/8)).** A local signed candidate accepts a granted cartridge URI. Official Picotron 0.2.2 executed both formats and persisted the test game’s draw counter on the host. Android 11 emulator checks cover grant handling, first-run cancellation and return to the caller. Next: verify gameplay, saves and verified session exit from Pegasus and Daijishō on ARM64 when the Retroid is available. [Build, configurations and acceptance details](frontends/README.md).
+**2026-12-04 — Direct game launch on Retroid Pocket Classic ([issue #8](https://github.com/EriArk/PicotronNest/issues/8)).** Pegasus and Daijishō launched both cartridge formats in official ARM64 Picotron 0.3.0d2 on Android 14. Beacon launched a standalone .p64. The game responded to the touch D-pad, preserved moves across launches and returned to each frontend after ordinary Quit. Cold launch of both formats, first-run setup, cancellation, malformed input and the regular workstation were exercised. Retroid Launcher supplied a URI without an effective read grant. ES-DE and AYN Thor remain unverified. [Versions, configurations and test details](frontends/README.md).
 
 **2026-11-11 - [0.1.0-beta.4 is published as a prerelease](https://github.com/EriArk/PicotronNest/releases/tag/v0.1.0-beta.4), following the owner's release request, from `1639feea750742ff0ee872e71fdeba79a4a32605`. All 12 uploaded assets match local SHA-256; the public APK download and tag target were independently verified. New official-runtime hardware/recovery acceptance remains open; see the release notes.**
 
@@ -429,12 +429,10 @@ Continue the live management-screen return/recreation flow with an owned native
 session (#3/#7), then folder-transfer process-death checks (#6). Real input/project
 Activity recreation and Back navigation now have scoped Java-fixture evidence.
 The Linux build-tooling gap is closed.
-The owner explicitly resumed Retroid testing on 2026-11-10. The current blocker
-is conflicting foreground/device control, not missing testing authorization.
-After exclusive access is confirmed, export the retained session diagnostics and
-use the app's recovery flow before testing the current official-runtime session.
-Wait for complete host teardown and a fresh diagnostic receipt before another
-update; disappearance of native child processes alone is insufficient.
+Retroid access resumed on 2026-12-04. The prior interrupted session was exported and recovered.
+After the final ordinary workstation exit, a fresh diagnostic recorded COMPLETE, closed=true,
+exit code 0 and 532 desktop frames at 480×270. The device reported no active runtime service
+or native Picotron/PRoot process. See the frontend checks above for the tested scope.
 No APK or Release may be published without separate owner authorization.
 For #5, verify and adopt the first-party `/discord` redirect after the website
 implements it; current discovery uses the verified contacts section.
@@ -443,7 +441,7 @@ The reviewed queue below records implementation and remaining acceptance:
 
 | Issue | Requested behavior / sequencing |
 | --- | --- |
-| [#8](https://github.com/EriArk/PicotronNest/issues/8) | Direct frontend launch implemented; real ARM64 frontend acceptance pending |
+| [#8](https://github.com/EriArk/PicotronNest/issues/8) | Direct launch verified on Retroid with Pegasus and Daijishō (both formats) and Beacon (.p64). See [compatibility and remaining coverage](frontends/README.md) |
 | [#3](https://github.com/EriArk/PicotronNest/issues/3) | Queue provider errors and process-death recovery fixture-tested; external SAF/full UI and official-runtime acceptance pending |
 | [#6](https://github.com/EriArk/PicotronNest/issues/6) | Folder provider failures/cancellation fixture-tested; Activity/process-death/external-provider acceptance pending |
 | [#7](https://github.com/EriArk/PicotronNest/issues/7) | Shared touch/controller drawer and operation guidance implemented; physical input and full-session acceptance pending |

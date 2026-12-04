@@ -64,6 +64,43 @@ public final class GameLibraryChecks {
             }); reply.start(); library.launch(entry); reply.join();
             try { library.launch(new GameLibrary.Entry("bad","/missing.p64","",null)); throw new AssertionError("unknown entry accepted"); } catch (IOException expected) { }
         }
+        File mount=new File(home,"drive"+GameLibrary.NATIVE_DIR);
+        Files.createDirectories(mount.toPath());
+        try (GameLibrary empty=new GameLibrary(home,Files.createTempDirectory(root.toPath(),"empty").toFile())) {
+            check(empty.nativeDir.equals(GameLibrary.NATIVE_DIR));
+        }
+        write(mount,"keep","user file");
+        try (GameLibrary occupied=new GameLibrary(home,Files.createTempDirectory(root.toPath(),"occupied").toFile())) {
+            check(!occupied.nativeDir.equals(GameLibrary.NATIVE_DIR));
+            List<String> command=new ArrayList<>(); occupied.bindings(command,0);
+            check(command.contains(occupied.bridge.getPath()+":/home/drive"+occupied.nativeDir));
+            check(new String(Files.readAllBytes(occupied.startup.toPath()),"UTF-8").contains(occupied.nativeDir+"/service.lua"));
+            check(new File(mount,"keep").isFile());
+        }
+        Path startup=new File(home,"drive/appdata/system/startup.lua").toPath();
+        if (Files.getFileStore(startup).supportsFileAttributeView("posix")) {
+            Set<java.nio.file.attribute.PosixFilePermission> permissions=Files.getPosixFilePermissions(startup);
+            try {
+                Files.write(startup,new byte[0]);
+                Files.setPosixFilePermissions(startup,Collections.emptySet());
+                try (GameLibrary placeholder=new GameLibrary(home,Files.createTempDirectory(root.toPath(),"placeholder").toFile())) {
+                    check(placeholder.startup.length()>0 && Files.size(startup)==0);
+                    check(Files.getPosixFilePermissions(startup).isEmpty());
+                }
+                Files.setPosixFilePermissions(startup,permissions);
+                Files.write(startup,original.getBytes("UTF-8"));
+                Files.setPosixFilePermissions(startup,Collections.emptySet());
+                if (!Files.isReadable(startup)) {
+                    try {
+                        new GameLibrary(home,Files.createTempDirectory(root.toPath(),"protected").toFile()).close();
+                        throw new AssertionError("unreadable nonempty startup accepted");
+                    } catch (AccessDeniedException | FileNotFoundException expected) { }
+                }
+            } finally {
+                Files.setPosixFilePermissions(startup,permissions);
+            }
+            check(new String(Files.readAllBytes(startup),"UTF-8").equals(original));
+        }
         check(GameLibrary.current==null);
         System.out.println("PASS library names/case/nesting, skip explanations, native cache URI, safe paths, startup preservation, exact Unicode launch request and missing entry rejection");
     }

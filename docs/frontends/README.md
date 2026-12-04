@@ -9,8 +9,8 @@ Available in development builds after beta 4. Choose a local `.p64` or `.p64.png
 | Pegasus | Place [metadata.pegasus.txt](metadata.pegasus.txt) next to the cartridges. Add that folder in Settings → Set game directories. The filename expression also recognizes compound extensions. [Pegasus metadata](https://pegasus-frontend.org/docs/user-guide/meta-files/) |
 | Daijishō | Use Settings → Library → Import platform with [Picotron.json](Picotron.json). Open Picotron → Paths, grant the cartridge directory, sync and choose the PicotronNest player. |
 | ES-DE | In the data directory chosen during ES-DE setup, back up `custom_systems`. Merge the emulator element from [es_find_rules.xml](es_find_rules.xml) and the system element from [es_systems.xml](es_systems.xml) into the corresponding lists. If you already have a Picotron system, merge the command and extensions into it. Keep games in `ROMs/picotron`, restart ES-DE and select PicotronNest. ES-DE scans the final extension, so keep unrelated PNGs outside this system folder. [ES-DE Android systems](https://gitlab.com/es-de/emulationstation-de/-/blob/master/resources/systems/android/es_systems.xml) |
-| Beacon | Settings → Platforms → Custom. Select PicotronNest as the player and grant your ROMs folder. In Advanced use Standard file handling, enable custom launch, enter the command below, save and sync. |
-| Retroid Launcher | Compatibility depends on whether the installed version can send an explicit component, URI data and read grant. A working preset has yet to be verified. |
+| Beacon | Settings → Platforms → Custom. Select PicotronNest as the player and grant your ROMs folder. In Advanced use Standard file handling, enable custom launch, enter the command below, save and sync. Keep only cartridges in the folder. On version 1.8.10 the custom scanner also indexed a JSON file and omitted the PNG cartridge. |
+| Retroid Launcher | The stock Pocket Classic version listed below could index both formats but supplied no effective read grant. Use Pegasus or Daijishō on this firmware. |
 
 Beacon custom launch:
 
@@ -34,7 +34,7 @@ adb shell am start -W -a android.intent.action.VIEW \
 
 ### Local validation on 2026-12-04
 
-- The signed ARM64 development candidate keeps beta 4's package and version code (1004). SHA-256: `bb6e64bc5ba676e704f4f1923124e39b1d9f2fc5e4ce2e285d49cb2c07cb0310`. The published beta 4 predates this feature.
+- The earlier signed ARM64 development candidate keeps beta 4's package and version code (1004). SHA-256: `bb6e64bc5ba676e704f4f1923124e39b1d9f2fc5e4ce2e285d49cb2c07cb0310`. The published beta 4 predates this feature.
 - On a disposable Android 11 / API 30 x86_64 emulator, a separate-UID test app sent an explicit VIEW to the signed candidate. A granted read-only pipe reached first-run setup twice. Missing grants and unreadable streams showed an error. Back returned to the caller. A second request in a different task was rejected while the first setup stayed open. The regular app icon still opened setup after cancellation. The packaged x86_64 lab PRoot also read a known value through the nested home, bridge and single-file binds in production order.
 - An earlier local candidate (`20dd807af32d52733fde76b27a9444e4673ec777287a4d787741b4229de692d7`) also received real Downloads DocumentsProvider selections for `Luna probe.P64` and `Луна (тест).P64.PNG`. After Home, killing the background product process and opening Recents restored the pending setup in a new process. Back returned to the originating test activity.
 - Official Picotron 0.2.2 for Windows under Wine ran the generated service and both cartridge representations in a private host home. The host mapped files at the same virtual paths. Three successive launches (text, PNG, text) each returned a positive PID. The owned fixture's first draw wrote its persistent start counter, which reached 3. An ordinary PNG renamed to `.p64.png` and a text cartridge lacking `main.lua` returned `FAILED`. These runs did not exercise Android input or ARM64 gameplay.
@@ -48,9 +48,23 @@ python3 experiments/execution-model/check_frontend_intents.py --serial emulator-
 
 To prepare a legal gameplay fixture, use [frontend-game.lua](../../experiments/execution-model/tests/frontend-game.lua) as `main.lua` in a Picotron directory cartridge named `source.p64`. At the Picotron terminal use `cp source.p64 check.p64` and `cp source.p64 check.p64.png`. The screen displays starts and saved moves. Press Left or Right, quit through the host menu, relaunch from the frontend and verify the previous move count before pressing again.
 
-### ARM64 acceptance still to record
+### Retroid Pocket Classic validation, 2026-12-04
 
-Use Pegasus and Daijishō first. Record APK SHA-256, device/OS, runtime and frontend versions, provider/storage and observed results. Test both cart formats cold, then quit and relaunch warm. Verify game-specific interaction, a saved change after relaunch, return to the originating frontend, and no extra Your games entry. Cover a read-only SD/SAF source, Unicode/spaces, missing setup then success, cancelled setup, revoked grant, a renamed non-cart PNG, duplicate selection during preparation, a second game during play, Home/Recents, interrupted-session recovery and regular workstation launch. Use an isolated install for missing-runtime checks to preserve the owner's projects. Pegasus, Daijishō, Beacon, ES-DE, Retroid Launcher and AYN Thor all await PicotronNest device evidence.
+The signed ARM64 development APK installed over the owner's existing setup on Android 14 (API 34) had SHA-256 `8b0a7f2ccd9f071bcb35c5c51f48bcf202e51492ed3f4ed7f73133ec1dc9771a`, verified on the device. The managed official runtime identified itself as Picotron 0.3.0d2 / `ba84788f`. The build retains beta 4's version code 1004.
+
+| Frontend | Source and result |
+| --- | --- |
+| Pegasus alpha16-82-gc3462e68 (1945) | Its FileProvider shared the selected internal-storage .P64 and Unicode .P64.PNG with a read grant. The game rendered on both runs. Two touch D-pad moves on the first run reappeared on the second. Confirmed Quit returned to the collection. |
+| Daijishō 1.5.0 (416) | The revision 2 platform imported and synced both files from a granted removable SD folder. Both formats ran after a cold app start. A warm PNG launch also preserved four moves. Confirmed Quit from uninterrupted play returned to the Daijishō game list. |
+| Beacon 1.8.10 | The Standard custom command launched the .p64 from the same SD folder with a DocumentsProvider read grant. The game displayed five starts and four saved moves. Quit returned to the selected Beacon card. This custom scanner listed the JSON alongside the text cartridge and omitted the .p64.png. |
+| Retroid Launcher β1.16-2025-0618-1139 (16) | A custom Picotron platform indexed both SD files with suffixes `p64` and `png`. Setting Package to `art.picotronnest`, Activity to `art.picotronnest.executionlab.FrontendActivity`, Action to `android.intent.action.VIEW` and DataFilePathType to `{file.uri}` reached the app with content URI and flags `0x10000003`. The receiver's URI permission check failed. Return reopened the Retroid game list. |
+| ES-DE / AYN Thor | ES-DE was absent on this device. Its XML is a configuration example. AYN Thor has no device result yet. |
+
+The test game maintained a single start and move counter in the managed home. After Home, selecting the same Pegasus card resumed the game. Selecting a different card showed the running-session message and left the guest and PRoot PIDs intact. In a separate Daijishō run, Home → Recents restored the same sixth start with four saved moves. Quitting after that task switch returned to Android's current home. A regular app-icon launch opened the official desktop. Your games showed the same 33 cartridges during external play and from the workstation. After confirmed exit, the native Picotron and PRoot processes and the Android runtime service were gone. Game interaction used the handheld's touch D-pad through ADB. Physical button presses were not measured.
+
+The existing home initially blocked the startup wrapper on a zero-byte unreadable startup.lua. The tested build leaves the original intact. Its session overlay also accommodates existing launcher mount directories. The previous interrupted session went through the app's normal recovery screen.
+
+A temporary clean install with a separate application ID and identical game code, assets and native payloads exercised missing-runtime handling from Pegasus. Back from first-run setup returned to the selected card. Selecting it again, importing the purchased ARM64 ZIP and pressing Start Picotron produced one first draw (one start, zero moves). A plain PNG named `Broken.p64.png` produced a cartridge error and Return reopened Pegasus. A repeat from a fresh install returned directly to the selected Pegasus card after confirmed Quit. The separate test app was removed. Missing grants, unreadable streams and concurrent preparation also have the emulator coverage above.
 
 ## Design references reviewed for issue #8
 

@@ -2,7 +2,7 @@
 
 ## Unreleased
 
-Added explicit Android frontend launch for individual Picotron cartridges, using the managed workstation and the Your games native launch service. [Setup and acceptance status](docs/frontends/README.md).
+Added explicit Android frontend launch for individual Picotron cartridges, using the managed workstation and the Your games native launch service. Existing homes with an empty, unreadable startup placeholder can now launch games. The Daijishō platform definition passes its filename-filter editor. [Setup and acceptance status](docs/frontends/README.md).
 
 ## 0.1.0-beta.4 - 2026-11-11 prerelease
 

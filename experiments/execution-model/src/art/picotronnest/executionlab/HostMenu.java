@@ -149,6 +149,11 @@ final class HostMenu implements AutoCloseable {
         else if (productLabels && index==5) activity.startActivity(new android.content.Intent(activity,AboutActivity.class));
         else if (productLabels && index==6 && controlsAction!=null) controlsAction.run();
     }
+    void quitFrontend() {
+        DesktopView.releaseInput();
+        exit.request();
+        progress();
+    }
     private void progress() {
         button.setEnabled(false);
         if (exit.state()==SessionExit.State.EXITING) {

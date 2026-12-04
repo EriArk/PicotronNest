@@ -129,6 +129,10 @@ final class HeadlessProbe {
                 network.checkStarted();
                 LabSession controls=keyboard==null ? null : new LabSession(keyboard,storage!=null);
                 try {
+                    if (runner.frontend!=null) {
+                        if (library==null) throw new IOException("Picotron startup is unavailable for cartridge launch.");
+                        runner.frontend.prepare(library);
+                    }
                     if (library!=null) {
                         java.util.ArrayList<String> bound=new java.util.ArrayList<>(java.util.Arrays.asList(command));
                         library.bindings(bound,bound.indexOf("-w")); command=bound.toArray(new String[0]);

@@ -7,6 +7,9 @@
     <application android:label="PicotronNest" android:icon="@drawable/ic_launcher"
         android:debuggable="false" android:allowBackup="false" android:extractNativeLibs="true"
         android:supportsRtl="true" android:theme="@android:style/Theme.Material.Light.NoActionBar">
+        <activity android:name="art.picotronnest.executionlab.FrontendActivity" android:exported="true"
+            android:taskAffinity="art.picotronnest.frontend.product"
+            android:configChanges="orientation|screenSize|keyboardHidden" />
         <activity android:name="art.picotronnest.executionlab.LauncherActivity" android:exported="true">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />

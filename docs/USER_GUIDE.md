@@ -1,5 +1,9 @@
 # Using PicotronNest
 
+## Play from a frontend
+
+In builds after beta 4, add your games folder to a supported frontend and select a Picotron cartridge. First use takes you through runtime setup. Save in the game, then use Android Back → **Quit Picotron** to return. [Frontend setup and downloadable configurations](frontends/README.md).
+
 ## Beta 4: in-session controls
 
 Beta 4 adds a first-use hint beside the floating controls.

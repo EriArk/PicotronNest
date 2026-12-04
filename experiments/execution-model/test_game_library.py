@@ -19,8 +19,11 @@ class GameLibraryHost(unittest.TestCase):
             self.fail('A JDK is required; set JAVA_HOME or add java and javac to PATH')
         with tempfile.TemporaryDirectory() as temp:
             sources = [here / 'src/art/picotronnest/executionlab' / n for n in
-                       ('GameLibrary.java', 'ProjectFiles.java', 'RuntimeStore.java', 'RuntimeZip.java', 'RuntimeCompatibility.java')]
+                       ('GameLibrary.java', 'FrontendCart.java', 'ProjectFiles.java', 'RuntimeStore.java', 'RuntimeZip.java', 'RuntimeCompatibility.java')]
             subprocess.run([javac, '--release', '8', '-encoding', 'UTF-8', '-Xlint:all,-options', '-Werror',
-                            '-d', temp, *map(str, sources), str(here / 'tests/GameLibraryChecks.java')], check=True, timeout=30)
+                            '-d', temp, *map(str, sources), str(here / 'tests/GameLibraryChecks.java'),
+                            str(here / 'tests/FrontendCartChecks.java')], check=True, timeout=30)
             subprocess.run([java, '-cp', temp, 'art.picotronnest.executionlab.GameLibraryChecks',
                             str(Path(temp) / 'library')], check=True, timeout=30)
+            subprocess.run([java, '-cp', temp, 'art.picotronnest.executionlab.FrontendCartChecks',
+                            str(Path(temp) / 'frontend')], check=True, timeout=30)

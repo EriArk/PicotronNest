@@ -1,0 +1,8 @@
+<?xml version="1.0"?>
+<ruleList>
+    <emulator name="PICOTRONNEST">
+        <rule type="androidpackage">
+            <entry>art.picotronnest/art.picotronnest.executionlab.FrontendActivity</entry>
+        </rule>
+    </emulator>
+</ruleList>

@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+Added explicit Android frontend launch for individual Picotron cartridges, using the managed workstation and the Your games native launch service. [Setup and acceptance status](docs/frontends/README.md).
+
 ## 0.1.0-beta.4 - 2026-11-11 prerelease
 
 Unsaved input settings now survive Android Activity recreation, including pointer

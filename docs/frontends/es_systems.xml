@@ -1,0 +1,12 @@
+<?xml version="1.0"?>
+<systemList>
+    <system>
+        <name>picotron</name>
+        <fullname>Picotron</fullname>
+        <path>%ROMPATH%/picotron</path>
+        <extension>.p64 .P64 .png .PNG</extension>
+        <command label="PicotronNest">%EMULATOR_PICOTRONNEST% %ACTION%=android.intent.action.VIEW %DATA%=%ROMPROVIDER%</command>
+        <platform>unknown</platform>
+        <theme>picotron</theme>
+    </system>
+</systemList>

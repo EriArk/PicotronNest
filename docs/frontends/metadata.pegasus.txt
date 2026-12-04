@@ -1,0 +1,8 @@
+collection: Picotron
+shortname: picotron
+regex: (?i)\.p64(?:\.png)?$
+launch: am start --user 0
+  -a android.intent.action.VIEW
+  -n art.picotronnest/art.picotronnest.executionlab.FrontendActivity
+  -d "{file.uri}"
+  --grant-read-uri-permission

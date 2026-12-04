@@ -48,9 +48,10 @@ This example puts the candidate APK and `build.json` in `.local/beta4/candidate/
 omitting `--artifacts-dir` uses `.local/release/candidate/`.
 Candidate packaging has a strict payload allowlist and source hashes. It is
 non-debuggable, ships only ARM64 libraries and removes the owned execution/guest
-and headless diagnostic executables. Its only exported activity is the launcher,
-which does not forward external intent extras. Other activities and the runtime
-service remain private. The launcher has an original vector icon.
+and headless diagnostic executables. The home-screen launcher ignores external extras.
+Development builds after beta 4 also export an explicit-only cartridge activity
+for Android frontends. Both entries share one APK and one launcher icon. The
+runtime service, setup and gameplay activities are private.
 
 The signing helper refuses to overwrite existing files. The same private key
 must sign subsequent product updates. Keep the key and password outside Git,

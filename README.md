@@ -19,6 +19,8 @@ your projects wherever you are.
 
 </div>
 
+**Android frontends (development build after beta 4).** Open a Picotron cartridge directly from a frontend. [Configuration files and setup](docs/frontends/README.md).
+
 ## Create and play, in Picotron
 
 Your familiar desktop, windows, code editor, graphics tools and cartridges are

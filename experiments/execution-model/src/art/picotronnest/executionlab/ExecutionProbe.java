@@ -27,6 +27,8 @@ final class ExecutionProbe {
     private final boolean keyboardControls;
     private final boolean managedRuntime;
 
+    FrontendPlay frontend;
+
     ExecutionProbe(Context app,boolean keyboardControls) { this(app,keyboardControls,false); }
     ExecutionProbe(Context app,boolean keyboardControls,boolean managedRuntime) {
         this.app=app; this.keyboardControls=keyboardControls; this.managedRuntime=managedRuntime;

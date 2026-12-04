@@ -4,7 +4,7 @@ import android.app.Activity;
 import android.content.Intent;
 import android.os.Bundle;
 
-/** The product's only exported entry point. Never forwards external intent extras. */
+/** The home-screen icon opens the workstation. External extras are ignored. */
 public final class LauncherActivity extends Activity {
     @Override public void onCreate(Bundle saved) {
         super.onCreate(saved);

@@ -16,6 +16,8 @@ public class RuntimeSetupActivity extends Activity {
     private static volatile RuntimeStore.Selection selection;
     private final Handler handler=new Handler(Looper.getMainLooper());
     private boolean paused=true,autoLaunch;
+    private FrontendCart frontend;
+    private boolean transferred;
     private int page;
     private String rendered="";
     private LinearLayout content;
@@ -28,6 +30,15 @@ public class RuntimeSetupActivity extends Activity {
     private int dp(int value) { return Math.round(value*getResources().getDisplayMetrics().density); }
     @Override public void onCreate(Bundle saved) {
         super.onCreate(saved);
+        if (getIntent().hasExtra(FrontendActivity.REQUEST)) {
+            try {
+                FrontendCart pending=new FrontendCart(getCacheDir(),getIntent().getStringExtra(FrontendActivity.REQUEST));
+                pending.resumePending();
+                frontend=pending;
+            } catch (java.io.IOException expired) {
+                Toast.makeText(this,expired.getMessage(),Toast.LENGTH_LONG).show(); finish(); return;
+            }
+        }
         getWindow().setBackgroundDrawable(new android.graphics.drawable.ColorDrawable(BG));
         getWindow().setStatusBarColor(BG);
         getWindow().setNavigationBarColor(BG);
@@ -64,9 +75,17 @@ public class RuntimeSetupActivity extends Activity {
                 .setType("*/*").addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION),1);
     }
     protected void launch() {
-        if (BUSY.get() || selection==null || selection.recoveryRequired) return;
+        if (transferred || isFinishing() || BUSY.get() || selection==null || selection.recoveryRequired) return;
         preferences().edit().putBoolean("pending",false).putInt("step",0).apply();
         Intent intent=new Intent(this,MainActivity.class).putExtra("managed_runtime",true).putExtra("session_controls",true);
+        if (frontend!=null) {
+            if (MainActivity.isManagedRunning()) {
+                Toast.makeText(this,"Quit the open Picotron session before starting this game.",Toast.LENGTH_LONG).show();
+                finish(); return;
+            }
+            intent.putExtra(FrontendActivity.REQUEST,frontend.id);
+            startActivity(intent); transferred=true; finish(); return;
+        }
         if (MainActivity.isManagedRunning()) intent.addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP|Intent.FLAG_ACTIVITY_SINGLE_TOP);
         startActivity(intent);
     }
@@ -84,7 +103,7 @@ public class RuntimeSetupActivity extends Activity {
             text("Preparing your Picotron",24,INK); text(message,16,MUTED);
             ProgressBar progress=new ProgressBar(this); content.addView(progress);
             text("Keep the app open. Your saved projects and previous installation are preserved.",16,MUTED);
-            button("Cancel import",true,() -> { cancelled=true; message="Cancelling..."; }); return;
+            button("Cancel import",true,() -> { cancelled=true; message="Cancelling..."; if (frontend!=null) finish(); }); return;
         }
         if (!message.isEmpty()) text(message,15,ACCENT);
         if (recovery) {
@@ -167,6 +186,7 @@ public class RuntimeSetupActivity extends Activity {
     @Override protected void onActivityResult(int request,int result,Intent data) {
         super.onActivityResult(request,result,data);
         if (request==1 && result==RESULT_OK && data!=null && data.getData()!=null) job(data.getData(),false);
+        else if (request==1 && frontend!=null) finish();
     }
     private void job(Uri uri,boolean previous) {
         if (!BUSY.compareAndSet(false,true)) return;
@@ -192,6 +212,10 @@ public class RuntimeSetupActivity extends Activity {
                 message+="\nYour saved projects were not reset.";
             } finally { inspected=true; BUSY.set(false); }
         },"runtime-store").start();
+    }
+    @Override protected void onDestroy() {
+        if (isFinishing() && !transferred) FrontendActivity.discard(frontend);
+        super.onDestroy();
     }
     @Override protected void onResume() {
         super.onResume(); paused=false;

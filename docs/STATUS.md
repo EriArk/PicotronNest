@@ -1,5 +1,7 @@
 # Project status
 
+**2026-12-04 — Android frontend launch ([issue #8](https://github.com/EriArk/PicotronNest/issues/8)).** A local signed candidate accepts a granted cartridge URI. Official Picotron 0.2.2 executed both formats and persisted the test game’s draw counter on the host. Android 11 emulator checks cover grant handling, first-run cancellation and return to the caller. Next: verify gameplay, saves and verified session exit from Pegasus and Daijishō on ARM64 when the Retroid is available. [Build, configurations and acceptance details](frontends/README.md).
+
 **2026-11-11 - [0.1.0-beta.4 is published as a prerelease](https://github.com/EriArk/PicotronNest/releases/tag/v0.1.0-beta.4), following the owner's release request, from `1639feea750742ff0ee872e71fdeba79a4a32605`. All 12 uploaded assets match local SHA-256; the public APK download and tag target were independently verified. New official-runtime hardware/recovery acceptance remains open; see the release notes.**
 
 PicotronNest is an Android wrapper for the **official, user-imported Picotron runtime**.
@@ -441,6 +443,7 @@ The reviewed queue below records implementation and remaining acceptance:
 
 | Issue | Requested behavior / sequencing |
 | --- | --- |
+| [#8](https://github.com/EriArk/PicotronNest/issues/8) | Direct frontend launch implemented; real ARM64 frontend acceptance pending |
 | [#3](https://github.com/EriArk/PicotronNest/issues/3) | Queue provider errors and process-death recovery fixture-tested; external SAF/full UI and official-runtime acceptance pending |
 | [#6](https://github.com/EriArk/PicotronNest/issues/6) | Folder provider failures/cancellation fixture-tested; Activity/process-death/external-provider acceptance pending |
 | [#7](https://github.com/EriArk/PicotronNest/issues/7) | Shared touch/controller drawer and operation guidance implemented; physical input and full-session acceptance pending |

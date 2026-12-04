@@ -1,0 +1,30 @@
+{
+  "databaseVersion": 14,
+  "revisionNumber": 1,
+  "platform": {
+    "name": "Picotron",
+    "uniqueId": "picotronnest.picotron",
+    "shortname": "picotron",
+    "description": "Picotron fantasy workstation cartridges",
+    "acceptedFilenameRegex": "(?i)^.+\\.p64(?:\\.png)?$",
+    "scraperSourceList": [],
+    "boxArtAspectRatioId": 0,
+    "useCustomBoxArtAspectRatio": false,
+    "customBoxArtAspectRatio": null,
+    "screenAspectRatioId": 0,
+    "useCustomScreenAspectRatio": false,
+    "customScreenAspectRatio": null,
+    "retroAchievementsConsoleIdList": [],
+    "extra": ""
+  },
+  "playerList": [{
+    "name": "PicotronNest",
+    "uniqueId": "picotronnest.frontend",
+    "description": "Run the selected cartridge with your installed Picotron",
+    "acceptedFilenameRegex": "(?i)^.+\\.p64(?:\\.png)?$",
+    "amStartArguments": "-n art.picotronnest/art.picotronnest.executionlab.FrontendActivity\n-a android.intent.action.VIEW\n-d {file.uri}\n--grant-read-uri-permission",
+    "killPackageProcesses": false,
+    "killPackageProcessesWarning": true,
+    "extra": ""
+  }]
+}

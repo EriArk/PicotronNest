@@ -11,6 +11,8 @@ final class GameLibrary implements AutoCloseable {
     final File home, bridge, startup;
     final String token=UUID.randomUUID().toString();
     private volatile boolean closed;
+    private File frontendFile;
+    private volatile String frontendRequest;
     static final String NATIVE_DIR="/appdata/picotronnest_launcher";
     static final class Entry {
         final String title,path,source; final File cover;
@@ -62,6 +64,7 @@ final class GameLibrary implements AutoCloseable {
             +"end\n";
     }
     void bindings(List<String> command,int index) {
+        if (frontendFile!=null) command.addAll(index,Arrays.asList("-b",frontendFile.getPath()+":/home/drive"+NATIVE_DIR+"/"+frontendFile.getName()));
         command.addAll(index,Arrays.asList("-b",bridge.getPath()+":/home/drive"+NATIVE_DIR,
                 "-b",startup.getPath()+":/home/drive/appdata/system/startup.lua"));
     }
@@ -108,15 +111,36 @@ final class GameLibrary implements AutoCloseable {
     private static String title(String name) { return name.substring(0,name.length()-ProjectFiles.cartridgeSuffix(name).length()).replace('_',' '); }
     synchronized void launch(Entry entry) throws IOException,InterruptedException {
         if (closed) throw new IOException("Picotron session ended");
+        if (frontendRequest!=null) throw new IOException("The selected frontend cartridge is still starting.");
         if (!text(new File(bridge,"ready.txt")).contains(token))
             throw new IOException("The game launcher is not ready in this Picotron version. You can still launch games in Splore.");
         boolean found=false;
         for (Entry available:entries()) if (available.path.equals(entry.path)) { found=true; break; }
         if (!found || entry.path.contains("\n") || entry.path.contains("\r")) throw new IOException("Cartridge is no longer available");
+        String id=enqueue(entry.path);
+        awaitReply(id,10000);
+    }
+    synchronized String prepareFrontend(File file) throws IOException {
+        if (frontendFile!=null || !file.getName().matches("[a-f0-9]{64}\\.p64(\\.png)?"))
+            throw new IOException("Invalid staged cartridge.");
+        ProjectFiles.validateCartridge(file,file.getName());
+        Files.createFile(new File(bridge,file.getName()).toPath()); // PRoot bind target only
+        frontendFile=file;
+        frontendRequest=enqueue(NATIVE_DIR+"/"+file.getName());
+        return frontendRequest;
+    }
+    private String enqueue(String path) throws IOException {
         String id=UUID.randomUUID().toString();
-        File pending=new File(bridge,"pending.txt"); write(pending,id+"\n"+entry.path);
+        File pending=new File(bridge,"pending.txt"); write(pending,id+"\n"+path);
         Files.move(pending.toPath(),new File(bridge,"request.txt").toPath(),StandardCopyOption.ATOMIC_MOVE,StandardCopyOption.REPLACE_EXISTING);
-        long deadline=System.nanoTime()+10_000_000_000L;
+        return id;
+    }
+    void awaitFrontend(String id) throws IOException,InterruptedException {
+        try { awaitReply(id,90000); }
+        finally { frontendRequest=null; }
+    }
+    void awaitReply(String id,long timeoutMillis) throws IOException,InterruptedException {
+        long deadline=System.nanoTime()+timeoutMillis*1_000_000L;
         while (!closed && System.nanoTime()<deadline) {
             String reply=text(new File(bridge,"reply.txt"));
             int start=reply.indexOf(id+"\n");

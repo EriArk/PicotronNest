@@ -34,7 +34,7 @@ def main():
         subprocess.run(list(map(str, cmd)), check=True, timeout=120)
 
     sources = sorted((HERE / 'src').rglob('*.java')) + [HERE / 'tests/android' / (name + '.java') for name in
-                ('ScreenshotTestActivity', 'ScreenshotDocuments', 'ScreenshotInstrumentation', 'CommunityTestActivity', 'CommunityInstrumentation', 'FolderTestDocuments', 'FolderInstrumentation', 'ControlsTestActivity', 'ControlsInstrumentation', 'ManagementDocuments', 'ManagementInstrumentation')]
+                ('FrontendTestCaller', 'ScreenshotTestActivity', 'ScreenshotDocuments', 'ScreenshotInstrumentation', 'CommunityTestActivity', 'CommunityInstrumentation', 'FolderTestDocuments', 'FolderInstrumentation', 'ControlsTestActivity', 'ControlsInstrumentation', 'ManagementDocuments', 'ManagementInstrumentation')]
     hashes = {p.relative_to(ROOT).as_posix(): digest(p) for p in sources + [Path(__file__)]}
     config = work / 'BuildConfig.java'
     config.write_text('package art.picotronnest.executionlab; final class BuildConfig {'
@@ -50,6 +50,7 @@ def main():
         <uses-sdk android:minSdkVersion="26" android:targetSdkVersion="36" />
         <application android:label="Owned screenshot tests - no Picotron" android:debuggable="true"
             android:allowBackup="false" android:theme="@android:style/Theme.Material.Light.NoActionBar">
+            <activity android:name="art.picotronnest.executionlab.FrontendTestCaller" android:exported="true" />
             <activity android:name="art.picotronnest.executionlab.ScreenshotTestActivity" android:exported="false" />
             <activity android:name="art.picotronnest.executionlab.ScreenshotActivity" android:exported="false" />
             <activity android:name="art.picotronnest.executionlab.AboutActivity" android:exported="false" />
@@ -59,7 +60,7 @@ def main():
             <activity android:name="art.picotronnest.executionlab.GamepadSettingsActivity" android:exported="false" />
             <activity android:name="art.picotronnest.executionlab.ProjectFilesActivity" android:exported="false" />
             <provider android:name="art.picotronnest.executionlab.ManagementDocuments"
-                android:authorities="art.picotronnest.screenshottest.management" android:exported="false" />
+                android:authorities="art.picotronnest.screenshottest.management" android:exported="false" android:grantUriPermissions="true" />
             <provider android:name="art.picotronnest.executionlab.ScreenshotDocuments"
                 android:authorities="art.picotronnest.screenshottest.documents" android:exported="false" />
             <provider android:name="art.picotronnest.executionlab.FolderTestDocuments"

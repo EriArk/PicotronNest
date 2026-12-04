@@ -15,13 +15,15 @@ Available in beta 5. Choose a local `.p64` or `.p64.png` file in a frontend. Pic
 
 ### Cocoon Shell on Android
 
-1. Install PicotronNest beta 5 or later. Open it once, finish Picotron runtime setup, then save and quit the workstation.
-2. Save [Picotron.json](https://raw.githubusercontent.com/EriArk/PicotronNest/v0.1.0-beta.5/docs/frontends/Picotron.json) to Downloads. If the browser displays the JSON, use its download option.
-3. In Cocoon Shell beta 3.12, open **Settings → Library & data → Platforms → Custom players**. Press **Select** to import the downloaded file.
-4. Under **Platforms**, choose **Picotron**, add the folder containing your cartridges and select **PicotronNest** as **Default Player**. Run **Rescan Games**. If an existing tile still opens the workstation, highlight it and use **Y → Edit → Player** to select the imported player for that game.
-5. Open the cartridge tile. A new Cocoon installation may show game info first. Press **A** there to launch.
+1. Open PicotronNest once, finish setup with your purchased Picotron runtime, then quit the workstation.
+2. Download [Picotron.json](https://github.com/EriArk/PicotronNest/releases/download/v0.1.0-beta.6/Picotron.json) to the handheld. Keep it separate from your games.
+3. Open **Settings → Library & data → Platforms → Custom players**. Check that the last word in the header is **Custom players**. At the **top right**, tap the small **box with an upward arrow**, immediately left of the green **+**. This opens Android’s file picker. On the parent **Platforms** screen the icon in the same spot refreshes the catalogue.
+4. Select **Picotron.json**. If Downloads looks empty, open the picker's ☰ menu, choose the device’s **internal storage → Download**, and open the folder where you saved it. After import, the Custom players list shows **PicotronNest** with **Picotron** underneath.
+5. Go back to **Platforms**, scroll to **Picotron**, check that **Default player** is **PicotronNest**, then tap **Add new ROMs folder**. Select the folder holding your cartridges, tap **Use this folder → Allow**, and save with the green **✓**.
+6. Go back to **Library & data → Rescan games**, select Picotron and tap **▶**. Close the scan results, open your game tile, and press **A / ▶** on its info screen. Cocoon 3.12 may show **File access needed** before it starts the player. This is Cocoon’s Android **All files access** prompt.
+7. To leave the game, press Android Back, choose **Quit Picotron**, and confirm. For an existing tile with a different player override, use **Y → Edit → Player** and choose the imported PicotronNest player.
 
-The released Cocoon 3.12 importer reads the platform and player entries in this JSON. The profile names PicotronNest's external cartridge activity and sends the selected URI as VIEW data. A manual URI/Path choice alone does not specify that activity. This procedure was checked against the released APK and PicotronNest profile. Gameplay on Cocoon and AYN Thor awaits device confirmation. [Cocoon custom player import](https://cocoon-shell.com/news/cocoon-3-12/) · [Platform and game player settings](https://cocoon-shell.com/wiki/emulator-setup/).
+[Cocoon 3.12 release notes](https://cocoon-shell.com/news/cocoon-3-12/) · [Platform and game player settings](https://cocoon-shell.com/wiki/emulator-setup/).
 
 ### Beacon custom launch
 

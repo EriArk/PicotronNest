@@ -63,11 +63,12 @@ def main():
     expected={apk.name, 'build-manifest.json', 'THIRD_PARTY_NOTICES.md', 'PROJECT_NOTICE.txt',
               'RELEASE_NOTES.md', 'TESTING.md', f'PicotronNest-{version}-source.zip',
               f'PicotronNest-{version}-dependency-sources.zip', f'PicotronNest-{version}-screenshots.zip',
-              'repository-audit.json', 'SHA256SUMS'}
+              'repository-audit.json', 'Picotron.json', 'SHA256SUMS'}
     if (ROOT/'LICENSE').is_file():
         expected.add('LICENSE')
     if {p.name for p in output.iterdir()}-expected:
         raise SystemExit('Unexpected existing files in release directory; inspect them before continuing.')
+    shutil.copyfile(ROOT/'docs/frontends/Picotron.json',output/'Picotron.json')
     shutil.copyfile(apk,output/apk.name)
     shutil.copyfile(candidate/'build.json',output/'build-manifest.json')
     for name in ('THIRD_PARTY_NOTICES.md', *(['LICENSE'] if (ROOT/'LICENSE').is_file() else [])):

@@ -1,10 +1,14 @@
 # Beta tester checklist
 
-Target of this checklist: **0.1.0-beta.5**, ARM64, package `art.picotronnest`, target API 36.
+Target of this checklist: **0.1.0-beta.6**, ARM64, package `art.picotronnest`, target API 36.
 Import: your own compatible **Linux / Raspberry Pi 64-bit ARM64 ZIP**. Device
 checks used Picotron **0.3.0d2**; other versions need individual validation.
 Retroid Pocket Classic / Android 14 has scoped development evidence; this is
 not a promise of compatibility with other Android execution policies.
+
+## Beta 6 Cocoon Shell
+
+Use the [touchscreen setup guide](https://github.com/EriArk/PicotronNest/tree/v0.1.0-beta.6/docs/frontends#cocoon-shell-on-android). Import the release attachment `Picotron.json`, rescan a folder with both cartridge formats, then open each tile. Verify the game renders, input works, saved progress survives a relaunch, and confirmed Quit returns to Cocoon.
 
 ## Beta 5 frontend launch
 

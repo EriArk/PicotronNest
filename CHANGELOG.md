@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.1.0-beta.6 - 2026-12-04 prerelease
+
+The Android release now includes a downloadable Picotron platform profile. The [Cocoon Shell guide](docs/frontends/README.md#cocoon-shell-on-android) shows the touchscreen import button, how to grant a cartridge folder and how to scan games.
+
 ## 0.1.0-beta.5 - 2026-12-04 prerelease
 
 Added explicit Android frontend launch for individual Picotron cartridges, using the managed workstation and the Your games native launch service. Existing homes with an empty, unreadable startup placeholder can now launch games. The Daijishō platform definition passes its filename-filter editor. [Setup and acceptance status](docs/frontends/README.md).

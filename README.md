@@ -70,7 +70,7 @@ the [gallery with credits and original PNGs](docs/screenshots/README.md).
 ## Getting started
 
 **[Download beta 6 APK](https://github.com/EriArk/PicotronNest/releases/download/v0.1.0-beta.6/PicotronNest-0.1.0-beta.6-arm64.apk)**
-or open the [release page](https://github.com/EriArk/PicotronNest/releases/tag/v0.1.0-beta.5)
+or open the [release page](https://github.com/EriArk/PicotronNest/releases/tag/v0.1.0-beta.6)
 for source archives, screenshots, notices and checksums.
 
 To get started:
@@ -95,7 +95,7 @@ preserve your runtime and projects; do not uninstall or clear data.
 
 Beta 6 was installed over beta 5 on **Retroid Pocket Classic, Android 14**.
 Cocoon launched text and PNG cartridges, retained a saved move, and returned to the library on Quit. Daijishō also opened a cartridge from SD with its saved progress. See the
-[release limits](docs/releases/0.1.0-beta.5.md). A 64-bit
+[release limits](docs/releases/0.1.0-beta.6.md). A 64-bit
 ARM Android device is required; other phones, tablets and handhelds still need
 testing. The owner reported good Phoenix sound on Retroid after beta 3;
 [phone listening, audio interruptions and longer sessions](docs/AUDIO_AND_LIBRARY.md#owner-listening-follow-up--2026-11-02)

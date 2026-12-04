@@ -9,7 +9,7 @@ your projects wherever you are.
 
 **Bring your own Picotron. One app. No root or Termux.**
 
-**[Download beta 5 for Android](https://github.com/EriArk/PicotronNest/releases/download/v0.1.0-beta.5/PicotronNest-0.1.0-beta.5-arm64.apk)** · [What's new](https://github.com/EriArk/PicotronNest/releases/tag/v0.1.0-beta.5)
+**[Download beta 6 for Android](https://github.com/EriArk/PicotronNest/releases/download/v0.1.0-beta.6/PicotronNest-0.1.0-beta.6-arm64.apk)** · [What's new](https://github.com/EriArk/PicotronNest/releases/tag/v0.1.0-beta.6)
 
 [Screenshots](docs/screenshots/README.md) · [Getting started](#getting-started) · [Help](docs/USER_GUIDE.md) · [Report a problem](https://github.com/EriArk/PicotronNest/issues)
 
@@ -19,7 +19,7 @@ your projects wherever you are.
 
 </div>
 
-**Android frontends in beta 5.** Pegasus and Daijishō launch both Picotron cartridge formats directly on Retroid Pocket Classic. Beacon also launched a standalone .p64. [Configuration files and setup](docs/frontends/README.md).
+**Android frontends.** Cocoon Shell 3.12, Pegasus and Daijishō launched both Picotron cartridge formats on Retroid Pocket Classic. Beacon also launched a standalone .p64. [Configuration files and setup](docs/frontends/README.md).
 
 ## Create and play, in Picotron
 
@@ -69,7 +69,7 @@ the [gallery with credits and original PNGs](docs/screenshots/README.md).
 
 ## Getting started
 
-**[Download beta 5 APK](https://github.com/EriArk/PicotronNest/releases/download/v0.1.0-beta.5/PicotronNest-0.1.0-beta.5-arm64.apk)**
+**[Download beta 6 APK](https://github.com/EriArk/PicotronNest/releases/download/v0.1.0-beta.6/PicotronNest-0.1.0-beta.6-arm64.apk)**
 or open the [release page](https://github.com/EriArk/PicotronNest/releases/tag/v0.1.0-beta.5)
 for source archives, screenshots, notices and checksums.
 
@@ -93,8 +93,8 @@ preserve your runtime and projects; do not uninstall or clear data.
 
 ## Before you try the beta
 
-Beta 5 was installed over an existing setup on **Retroid Pocket Classic, Android 14**.
-Daijishō opened a cartridge from the SD card with its saved progress. See the
+Beta 6 was installed over beta 5 on **Retroid Pocket Classic, Android 14**.
+Cocoon launched text and PNG cartridges, retained a saved move, and returned to the library on Quit. Daijishō also opened a cartridge from SD with its saved progress. See the
 [release limits](docs/releases/0.1.0-beta.5.md). A 64-bit
 ARM Android device is required; other phones, tablets and handhelds still need
 testing. The owner reported good Phoenix sound on Retroid after beta 3;

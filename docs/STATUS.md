@@ -1,5 +1,7 @@
 # Project status
 
+**2026-12-04 — [0.1.0-beta.6 is published](https://github.com/EriArk/PicotronNest/releases/tag/v0.1.0-beta.6).** The signed Android release adds a downloadable Cocoon platform profile. On Retroid Pocket Classic / Android 14 the previous beta upgraded in place, the workstation opened with the existing runtime, and Daijishō launched an SD cartridge with its progress. In a fresh test user, Cocoon 3.12 imported the profile by touch, scanned and launched both cartridge formats in Picotron 0.3.0d2, preserved a move and returned to Cocoon after each Quit. All 13 release attachments were verified. The public APK matches the installed APK at SHA-256 `b059ab88d9ae249bc12d36fbe5cf5118579a331bc5e31f916f9d41ed50a90b59`. [Cocoon setup](frontends/README.md#cocoon-shell-on-android).
+
 **2026-12-04 — [0.1.0-beta.5 is published](https://github.com/EriArk/PicotronNest/releases/tag/v0.1.0-beta.5).** The signed ARM64 APK (code 1005) was installed over the previous development build on Retroid Pocket Classic. Daijishō launched a PNG cartridge from SD, the game restored four saved moves, and Quit returned to Daijishō. All 12 downloaded release attachments matched the local build. The anonymous public APK and the installed APK share SHA-256 `dcbc019b638a6611feb43e1d75a3f4ca05a511e69c041318cdbc04c7ead2eca0`. [Release notes](releases/0.1.0-beta.5.md).
 
 **2026-12-04 — Direct game launch on Retroid Pocket Classic ([issue #8](https://github.com/EriArk/PicotronNest/issues/8)).** Pegasus and Daijishō launched both cartridge formats in official ARM64 Picotron 0.3.0d2 on Android 14. Beacon launched a standalone .p64. The game responded to the touch D-pad, preserved moves across launches and returned to each frontend after ordinary Quit. Cold launch of both formats, first-run setup, cancellation, malformed input and the regular workstation were exercised. Retroid Launcher supplied a URI without an effective read grant. ES-DE and AYN Thor remain unverified. [Versions, configurations and test details](frontends/README.md).
@@ -17,7 +19,7 @@ the shared input bundle has emulator evidence. Official Picotron interaction and
 Audio interruption and phone listening acceptance, broader phone ergonomics and
 modern-device compatibility remain open. Native HTTP(S) and Android DNS are integrated; accounts, uploads,
 VPN/network-change behavior and raw socket workflows remain tester checks. Public
-beta 5 is now published; future releases require owner authorization. Windowed and
+beta 6 is now published; future releases require owner authorization. Windowed and
 fullscreen Splore have scoped Retroid evidence; list maximization is a separate action.
 
 ## Latest evidence

@@ -1,7 +1,7 @@
 # Build and release preparation
 
-The current published prerelease is **0.1.0-beta.5**, application ID **art.picotronnest**,
-version code **1005**, ARM64, target SDK **36**, minimum SDK **26**. The minimum
+The current published prerelease is **0.1.0-beta.6**, application ID **art.picotronnest**,
+version code **1006**, ARM64, target SDK **36**, minimum SDK **26**. The minimum
 SDK is a manifest floor, not a claim that every Android 8+ device can execute the
 runtime. Retroid/Android 14 is the hardware evidence currently available.
 
@@ -41,10 +41,10 @@ py -3 -B experiments/execution-model/build.py --candidate `
   --desktop-base .local/desktop/gamepad-base/picotronnest-execution-lab.apk `
   --keystore .local/release/signing/picotronnest.jks `
   --password-file .local/release/signing/password.txt `
-  --artifacts-dir .local/beta5/candidate
+  --artifacts-dir .local/beta6/candidate
 ```
 
-This example puts the candidate APK and `build.json` in `.local/beta5/candidate/`;
+This example puts the candidate APK and `build.json` in `.local/beta6/candidate/`;
 omitting `--artifacts-dir` uses `.local/release/candidate/`.
 Candidate packaging has a strict payload allowlist and source hashes. It is
 non-debuggable, ships only ARM64 libraries and removes the owned execution/guest
@@ -83,14 +83,14 @@ before auditing; do not rewrite shared history without first reviewing findings.
 After review, commit the exact build sources and docs on `main`, then run:
 
 ```powershell
-py -3 -B tools/prepare_release.py --candidate-dir .local/beta5/candidate
+py -3 -B tools/prepare_release.py --candidate-dir .local/beta6/candidate
 ```
 
 The command requires a clean worktree and matching candidate source hashes. Use
 a clean isolated checkout of the reviewed main commit if the owner working tree
 contains unrelated edits. `--candidate-dir` preserves earlier build artifacts.
-It prepares `.local/release/0.1.0-beta.5/` with the APK, source ZIP, exact
-dependency-source ZIP, original-screenshot ZIP, notices, build manifest, audit report
+It prepares `.local/release/0.1.0-beta.6/` with the APK, source ZIP, exact
+dependency-source ZIP, original-screenshot ZIP, downloadable Picotron.json profile, notices, build manifest, audit report
 and `SHA256SUMS`. The screenshot ZIP contains only the tracked gallery at that commit.
 It checks that no known proprietary runtime payload appears inside the APK.
 The dependency bundle includes SDL, glibc source/Debian patches, PRoot, talloc,
@@ -111,7 +111,7 @@ Before a public prerelease:
    exact attachment list; never upload `.local` wholesale.
 3. Obtain the owner's explicit approval to publish. Preparation and source pushes
    do not create that approval.
-4. On approval, tag the reviewed commit `v0.1.0-beta.5`, publish as a **prerelease**,
+4. On approval, tag the reviewed commit `v0.1.0-beta.6`, publish as a **prerelease**,
    and use the prepared release notes. Change README's download status only after
    verifying the actual release URL and attachments.
 

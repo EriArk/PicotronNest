@@ -2,7 +2,7 @@
 
 ## Play from a frontend
 
-In builds after beta 4, add your games folder to Pegasus or Daijishō and select a .p64 or .p64.png cartridge. On Retroid Pocket Classic, Beacon also supports direct launch of .p64 files. First use takes you through runtime setup. Save in the game, then use Android Back → **Quit Picotron** to return. [Frontend setup and downloadable configurations](frontends/README.md).
+In beta 5, add your games folder to Pegasus or Daijishō and select a .p64 or .p64.png cartridge. On Retroid Pocket Classic, Beacon also supports direct launch of .p64 files. First use takes you through runtime setup. Save in the game, then use Android Back → **Quit Picotron** to return. [Frontend setup and downloadable configurations](frontends/README.md).
 
 ## Beta 4: in-session controls
 
@@ -20,7 +20,7 @@ See [validation and limits](IN_SESSION_CONTROLS.md).
 
 ## First launch
 
-These instructions describe **beta 4**. The older beta 2 has an earlier
+These instructions describe **beta 5**. The older beta 2 has an earlier
 import screen and accepts only the Picotron 0.3.0d2 Raspberry Pi 64-bit ZIP.
 
 1. Open PicotronNest and choose **Get started**. PicotronNest runs the real

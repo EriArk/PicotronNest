@@ -1,6 +1,6 @@
 # Launch Picotron cartridges from an Android frontend
 
-Available in development builds after beta 4. Choose a local `.p64` or `.p64.png` file in a frontend. PicotronNest accepts an explicit `android.intent.action.VIEW` with the selected file's readable `content://` URI as data and `FLAG_GRANT_READ_URI_PERMISSION`. Extension matching in the app is case-insensitive. The product component is `art.picotronnest/art.picotronnest.executionlab.FrontendActivity`. For a desktop execution-lab APK use `art.picotronnest.executionlab/art.picotronnest.executionlab.FrontendActivity`. Both build types require their own runtime setup.
+Available in beta 5. Choose a local `.p64` or `.p64.png` file in a frontend. PicotronNest accepts an explicit `android.intent.action.VIEW` with the selected file's readable `content://` URI as data and `FLAG_GRANT_READ_URI_PERMISSION`. Extension matching in the app is case-insensitive. The product component is `art.picotronnest/art.picotronnest.executionlab.FrontendActivity`. For a desktop execution-lab APK use `art.picotronnest.executionlab/art.picotronnest.executionlab.FrontendActivity`. Both build types require their own runtime setup.
 
 ### Configure your frontend
 

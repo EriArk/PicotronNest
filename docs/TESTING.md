@@ -1,10 +1,14 @@
 # Beta tester checklist
 
-Target of this checklist: **0.1.0-beta.4**, ARM64, package `art.picotronnest`, target API 36.
+Target of this checklist: **0.1.0-beta.5**, ARM64, package `art.picotronnest`, target API 36.
 Import: your own compatible **Linux / Raspberry Pi 64-bit ARM64 ZIP**. Device
 checks used Picotron **0.3.0d2**; other versions need individual validation.
 Retroid Pocket Classic / Android 14 has scoped development evidence; this is
 not a promise of compatibility with other Android execution policies.
+
+## Beta 5 frontend launch
+
+Save and quit Picotron before updating. Use Pegasus or Daijishō to open a .p64 and a .p64.png from the configured games folder. Move in the game, save, quit to the frontend and relaunch. Check the saved change and the usual workstation from the app icon. See the [frontend configurations and device results](https://github.com/EriArk/PicotronNest/tree/v0.1.0-beta.5/docs/frontends).
 
 ## Beta 4: transfers, controls and recovery
 

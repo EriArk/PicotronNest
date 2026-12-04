@@ -9,10 +9,21 @@ Available in beta 5. Choose a local `.p64` or `.p64.png` file in a frontend. Pic
 | Pegasus | Place [metadata.pegasus.txt](metadata.pegasus.txt) next to the cartridges. Add that folder in Settings → Set game directories. The filename expression also recognizes compound extensions. [Pegasus metadata](https://pegasus-frontend.org/docs/user-guide/meta-files/) |
 | Daijishō | Use Settings → Library → Import platform with [Picotron.json](Picotron.json). Open Picotron → Paths, grant the cartridge directory, sync and choose the PicotronNest player. |
 | ES-DE | In the data directory chosen during ES-DE setup, back up `custom_systems`. Merge the emulator element from [es_find_rules.xml](es_find_rules.xml) and the system element from [es_systems.xml](es_systems.xml) into the corresponding lists. If you already have a Picotron system, merge the command and extensions into it. Keep games in `ROMs/picotron`, restart ES-DE and select PicotronNest. ES-DE scans the final extension, so keep unrelated PNGs outside this system folder. [ES-DE Android systems](https://gitlab.com/es-de/emulationstation-de/-/blob/master/resources/systems/android/es_systems.xml) |
+| Cocoon Shell beta 3.12 | Import the [Picotron platform file](Picotron.json) through Custom players. See the steps below. |
 | Beacon | Settings → Platforms → Custom. Select PicotronNest as the player and grant your ROMs folder. In Advanced use Standard file handling, enable custom launch, enter the command below, save and sync. Keep only cartridges in the folder. On version 1.8.10 the custom scanner also indexed a JSON file and omitted the PNG cartridge. |
 | Retroid Launcher | The stock Pocket Classic version listed below could index both formats but supplied no effective read grant. Use Pegasus or Daijishō on this firmware. |
 
-Beacon custom launch:
+### Cocoon Shell on Android
+
+1. Install PicotronNest beta 5 or later. Open it once, finish Picotron runtime setup, then save and quit the workstation.
+2. Save [Picotron.json](https://raw.githubusercontent.com/EriArk/PicotronNest/v0.1.0-beta.5/docs/frontends/Picotron.json) to Downloads. If the browser displays the JSON, use its download option.
+3. In Cocoon Shell beta 3.12, open **Settings → Library & data → Platforms → Custom players**. Press **Select** to import the downloaded file.
+4. Under **Platforms**, choose **Picotron**, add the folder containing your cartridges and select **PicotronNest** as **Default Player**. Run **Rescan Games**. If an existing tile still opens the workstation, highlight it and use **Y → Edit → Player** to select the imported player for that game.
+5. Open the cartridge tile. A new Cocoon installation may show game info first. Press **A** there to launch.
+
+The released Cocoon 3.12 importer reads the platform and player entries in this JSON. The profile names PicotronNest's external cartridge activity and sends the selected URI as VIEW data. A manual URI/Path choice alone does not specify that activity. This procedure was checked against the released APK and PicotronNest profile. Gameplay on Cocoon and AYN Thor awaits device confirmation. [Cocoon custom player import](https://cocoon-shell.com/news/cocoon-3-12/) · [Platform and game player settings](https://cocoon-shell.com/wiki/emulator-setup/).
+
+### Beacon custom launch
 
 ```text
 am start -n art.picotronnest/art.picotronnest.executionlab.FrontendActivity -a android.intent.action.VIEW -d {file_path} --grant-read-uri-permission

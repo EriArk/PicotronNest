@@ -1,6 +1,6 @@
 # Product candidate evidence
 
-Current published prerelease: [**0.1.0-beta.3**](https://github.com/EriArk/PicotronNest/releases/tag/v0.1.0-beta.3), code 1003.
+Current published prerelease: [**0.1.0-beta.5**](https://github.com/EriArk/PicotronNest/releases/tag/v0.1.0-beta.5), code 1005. See the [release notes](releases/0.1.0-beta.5.md) for device and frontend coverage.
 See [onboarding and runtime import](ONBOARDING.md) and
 [audio/library checks](AUDIO_AND_LIBRARY.md) for its scoped evidence.
 The publication and device results below describe earlier APKs.

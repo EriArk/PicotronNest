@@ -9,7 +9,7 @@ your projects wherever you are.
 
 **Bring your own Picotron. One app. No root or Termux.**
 
-**[Download beta 4 for Android](https://github.com/EriArk/PicotronNest/releases/download/v0.1.0-beta.4/PicotronNest-0.1.0-beta.4-arm64.apk)** · [What's new](https://github.com/EriArk/PicotronNest/releases/tag/v0.1.0-beta.4)
+**[Download beta 5 for Android](https://github.com/EriArk/PicotronNest/releases/download/v0.1.0-beta.5/PicotronNest-0.1.0-beta.5-arm64.apk)** · [What's new](https://github.com/EriArk/PicotronNest/releases/tag/v0.1.0-beta.5)
 
 [Screenshots](docs/screenshots/README.md) · [Getting started](#getting-started) · [Help](docs/USER_GUIDE.md) · [Report a problem](https://github.com/EriArk/PicotronNest/issues)
 
@@ -19,7 +19,7 @@ your projects wherever you are.
 
 </div>
 
-**Android frontends (development build after beta 4).** Pegasus and Daijishō launch both Picotron cartridge formats directly on Retroid Pocket Classic. Beacon also launched a standalone .p64. [Configuration files and setup](docs/frontends/README.md).
+**Android frontends in beta 5.** Pegasus and Daijishō launch both Picotron cartridge formats directly on Retroid Pocket Classic. Beacon also launched a standalone .p64. [Configuration files and setup](docs/frontends/README.md).
 
 ## Create and play, in Picotron
 
@@ -64,14 +64,13 @@ offers **Auto**, **Low latency** and **More stable**; larger buffers add sound d
 | [<img src="docs/screenshots/touch-controls.png" width="360" alt="Original Pocket Orbit example running in PicotronNest">](docs/screenshots/touch-controls.png) | [<img src="docs/screenshots/sound-buffer.png" width="360" alt="Beta 3 audio buffer modes and latency explanation">](docs/screenshots/sound-buffer.png) |
 
 All screenshots are real Retroid captures. The gallery includes beta 1/2 screens
-and the beta 3 launcher/audio controls. These earlier captures do not establish
-beta 4 hardware acceptance. Open any image at full size or browse
+and the beta 3 launcher/audio controls. Open any image at full size or browse
 the [gallery with credits and original PNGs](docs/screenshots/README.md).
 
 ## Getting started
 
-**[Download beta 4 APK](https://github.com/EriArk/PicotronNest/releases/download/v0.1.0-beta.4/PicotronNest-0.1.0-beta.4-arm64.apk)**
-or open the [release page](https://github.com/EriArk/PicotronNest/releases/tag/v0.1.0-beta.4)
+**[Download beta 5 APK](https://github.com/EriArk/PicotronNest/releases/download/v0.1.0-beta.5/PicotronNest-0.1.0-beta.5-arm64.apk)**
+or open the [release page](https://github.com/EriArk/PicotronNest/releases/tag/v0.1.0-beta.5)
 for source archives, screenshots, notices and checksums.
 
 To get started:
@@ -94,10 +93,9 @@ preserve your runtime and projects; do not uninstall or clear data.
 
 ## Before you try the beta
 
-Earlier scoped hardware checks used **Retroid Pocket Classic, Android 14**.
-Beta 4 adds queued/folder imports, screenshots, restart and control improvements;
-its fresh hardware upgrade/recovery cycle remains unverified. See the
-[release limits](docs/releases/0.1.0-beta.4.md). A 64-bit
+Beta 5 was installed over an existing setup on **Retroid Pocket Classic, Android 14**.
+Daijishō opened a cartridge from the SD card with its saved progress. See the
+[release limits](docs/releases/0.1.0-beta.5.md). A 64-bit
 ARM Android device is required; other phones, tablets and handhelds still need
 testing. The owner reported good Phoenix sound on Retroid after beta 3;
 [phone listening, audio interruptions and longer sessions](docs/AUDIO_AND_LIBRARY.md#owner-listening-follow-up--2026-11-02)

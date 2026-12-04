@@ -1,5 +1,7 @@
 # Project status
 
+**2026-12-04 — [0.1.0-beta.5 is published](https://github.com/EriArk/PicotronNest/releases/tag/v0.1.0-beta.5).** The signed ARM64 APK (code 1005) was installed over the previous development build on Retroid Pocket Classic. Daijishō launched a PNG cartridge from SD, the game restored four saved moves, and Quit returned to Daijishō. All 12 downloaded release attachments matched the local build. The anonymous public APK and the installed APK share SHA-256 `dcbc019b638a6611feb43e1d75a3f4ca05a511e69c041318cdbc04c7ead2eca0`. [Release notes](releases/0.1.0-beta.5.md).
+
 **2026-12-04 — Direct game launch on Retroid Pocket Classic ([issue #8](https://github.com/EriArk/PicotronNest/issues/8)).** Pegasus and Daijishō launched both cartridge formats in official ARM64 Picotron 0.3.0d2 on Android 14. Beacon launched a standalone .p64. The game responded to the touch D-pad, preserved moves across launches and returned to each frontend after ordinary Quit. Cold launch of both formats, first-run setup, cancellation, malformed input and the regular workstation were exercised. Retroid Launcher supplied a URI without an effective read grant. ES-DE and AYN Thor remain unverified. [Versions, configurations and test details](frontends/README.md).
 
 **2026-11-11 - [0.1.0-beta.4 is published as a prerelease](https://github.com/EriArk/PicotronNest/releases/tag/v0.1.0-beta.4), following the owner's release request, from `1639feea750742ff0ee872e71fdeba79a4a32605`. All 12 uploaded assets match local SHA-256; the public APK download and tag target were independently verified. New official-runtime hardware/recovery acceptance remains open; see the release notes.**
@@ -15,7 +17,7 @@ the shared input bundle has emulator evidence. Official Picotron interaction and
 Audio interruption and phone listening acceptance, broader phone ergonomics and
 modern-device compatibility remain open. Native HTTP(S) and Android DNS are integrated; accounts, uploads,
 VPN/network-change behavior and raw socket workflows remain tester checks. Public
-beta 4 is now published; future releases require owner authorization. Windowed and
+beta 5 is now published; future releases require owner authorization. Windowed and
 fullscreen Splore have scoped Retroid evidence; list maximization is a separate action.
 
 ## Latest evidence

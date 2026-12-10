@@ -10,18 +10,9 @@ embedded credentials or a bundled invite. Missing/blocked handlers show a select
 address with an explicit Copy link button. Offline retry happens in the browser;
 the app does not probe network connectivity or claim that a page loaded.
 
-## Destinations and dependency
+## Destinations
 
-Verified on 2026-11-10: `https://abysstail.art` redirects to the English site, whose
-`contacts` section includes the maintained Discord invite. The requested stable
-`https://abysstail.art/discord` route returns HTTP 404. Until that site dependency
-is deployed, **Join our Discord** opens `https://abysstail.art/en#contacts`, with
-text explaining the additional website step. No invite code is copied into the
-APK. GitHub reporting opens `https://github.com/EriArk/PicotronNest/issues/new/choose`.
-
-This implements website-based community discovery, not the full direct Discord
-redirect acceptance. After the site route exists, verify its destination and
-replace the fallback constant; do not infer readiness from the button's existence.
+**Join our Discord** opens https://abysstail.art/discord. The website maintains the invite for installed copies. **Report a bug on GitHub** opens https://github.com/EriArk/PicotronNest/issues/new/choose.
 
 ## Reproducible owned checks
 

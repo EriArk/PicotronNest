@@ -59,7 +59,7 @@ public final class CommunityInstrumentation extends Instrumentation {
             about=(AboutActivity)aboutMonitor.waitForActivityWithTimeout(8000); check(about!=null,"controller help entry missing");
             AboutActivity page=about; await(page::hasWindowFocus,"About focus");
             String[] labels={"AbyssTail Website","Join our Discord","Report a bug on GitHub"};
-            String[] urls={CommunityLinks.WEBSITE,CommunityLinks.DISCORD,CommunityLinks.ISSUES};
+            String[] urls={CommunityLinks.WEBSITE,"https://abysstail.art/discord",CommunityLinks.ISSUES};
             for (int i=0;i<labels.length;i++) {
                 String label=labels[i];
                 ui(() -> { Button link=button(page.getWindow().getDecorView(),label); check(link!=null && link.isFocusable(),"missing focusable link: "+label); link.performClick(); });

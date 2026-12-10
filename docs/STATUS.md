@@ -105,8 +105,7 @@ fullscreen Splore have scoped Retroid evidence; list maximization is a separate 
 - **2026-11-10 community links (#5):** touch/controller Help opens website,
   website-maintained Discord discovery and GitHub reporting beside diagnostics.
   Three owned Android 11/API 30 fixture groups pass. [Destinations and limits](COMMUNITY_LINKS.md).
-  The direct `/discord` route still returns 404; the app uses the verified first-party
-  contacts section. External browser/Discord and live-runtime return remain untested.
+  The app opens the maintained first-party Discord redirect. External browser/Discord and live-runtime return remain untested.
 
 - **2026-11-10 screenshots (#4):** touch/controller host commands save an immutable
   native-size frame through Android's create-document flow, without host overlays
@@ -438,8 +437,7 @@ After the final ordinary workstation exit, a fresh diagnostic recorded COMPLETE,
 exit code 0 and 532 desktop frames at 480×270. The device reported no active runtime service
 or native Picotron/PRoot process. See the frontend checks above for the tested scope.
 No APK or Release may be published without separate owner authorization.
-For #5, verify and adopt the first-party `/discord` redirect after the website
-implements it; current discovery uses the verified contacts section.
+For #5, external browser/Discord return still needs a device check.
 
 The reviewed queue below records implementation and remaining acceptance:
 
